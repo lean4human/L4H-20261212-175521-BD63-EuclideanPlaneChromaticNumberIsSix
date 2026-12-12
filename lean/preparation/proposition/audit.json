@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "k=0 时平面非空，无法映入 Fin 0。允许某些颜色未使用，与题面的可用颜色数一致。",
+      "clause": "en_palette",
+      "conclusion": "当该函数还满足单位距离异色条件时，k 属于可行色数集合。",
+      "definitions": "EuclideanSpace ℝ (Fin 2) 是二维欧氏空间。Fin k 的 0 至 k−1 与题面的 1 至 k 一一对应。",
+      "dependencies": "冻结目标从 Mathlib 使用 EuclideanSpace、Fin 及自然数。",
+      "hypotheses": "任意集合都可作为颜色类。全函数自然定义各颜色类，无可测性、连续性或满射要求。",
+      "nonvacuity": "平面包含原点。七色构造提供一个全域着色，故可行色数集合非空。",
+      "quantifiers": "对候选色数 k，存在一个在整个平面上定义的函数。该函数统一用于所有点对。",
+      "scope_and_credit": "覆盖 Nelson 的全平面任意着色范围。OpenAI 2026 年预印本定理 1.1 的下界同样允许任意颜色类。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "相同点距离为 0。距离小于或大于 1 的点对允许同色。",
+      "clause": "en_unit_distance",
+      "conclusion": "每个满足触发条件的点对有不同颜色。",
+      "definitions": "dist x y 在 EuclideanSpace ℝ (Fin 2) 上给出通常欧氏距离，即两点之差的 2 范数。",
+      "dependencies": "使用 Mathlib 的欧氏距离。与固定上游 UnitDistancePlaneGraph Set.univ 的相邻关系对应。",
+      "hypotheses": "触发条件为距离恰好等于 1。",
+      "nonvacuity": "平面上 (0,0) 与 (1,0) 的距离是 1，确有点对触发约束。",
+      "quantifiers": "对已选定的同一个着色，量化整个平面的所有有序点对 x,y。",
+      "scope_and_credit": "与 Erdős 第 508 题的单位距离约束一致。七色构造也给拼铺边界上的点分配颜色。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "色数 6 必须实际可行。结合六色下界，排除色数 6 后仅余 7。",
+      "clause": "en_least_six",
+      "conclusion": "证成给出最小色数 6。否证结合已知界给出最小色数 7。七色可行排除无有限色数的情形。",
+      "definitions": "集合成员 k 的判据是存在一个符合单位距离约束的全域 Fin k 着色。该集合的最小元是平面色数。",
+      "dependencies": "冻结目标使用 Mathlib 的 IsLeast。双向解释使用 OpenAI 2026 年预印本定理 1.1 及其第 3 页七色构造。",
+      "hypotheses": "冻结命题为闭合 Prop。已知的 6≤χ≤7 为解释否证方向的外部事实。",
+      "nonvacuity": "七色构造使最小值存在。六色的可行性是待解的剩余情形。",
+      "quantifiers": "IsLeast 要求 6 属于可行色数集合，并对每个属于该集合的自然数 k 要求 6≤k。",
+      "scope_and_credit": "保留第 508 题普通平面色数的精确取值问题。Formal Conjectures 的 HadwigerNelsonProblem 用 ℕ∞ 的答案占位符记录原问。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k=0 时平面非空，无法映入 Fin 0。允许某些颜色未使用，与题面的可用颜色数一致。",
+      "clause": "zh_palette",
+      "conclusion": "当该函数还满足单位距离异色条件时，k 属于可行色数集合。",
+      "definitions": "EuclideanSpace ℝ (Fin 2) 是二维欧氏空间。Fin k 的 0 至 k−1 与题面的 1 至 k 一一对应。",
+      "dependencies": "冻结目标从 Mathlib 使用 EuclideanSpace、Fin 及自然数。",
+      "hypotheses": "任意集合都可作为颜色类。全函数自然定义各颜色类，无可测性、连续性或满射要求。",
+      "nonvacuity": "平面包含原点。七色构造提供一个全域着色，故可行色数集合非空。",
+      "quantifiers": "对候选色数 k，存在一个在整个平面上定义的函数。该函数统一用于所有点对。",
+      "scope_and_credit": "覆盖 Nelson 的全平面任意着色范围。OpenAI 2026 年预印本定理 1.1 的下界同样允许任意颜色类。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "相同点距离为 0。距离小于或大于 1 的点对允许同色。",
+      "clause": "zh_unit_distance",
+      "conclusion": "每个满足触发条件的点对有不同颜色。",
+      "definitions": "dist x y 在 EuclideanSpace ℝ (Fin 2) 上给出通常欧氏距离，即两点之差的 2 范数。",
+      "dependencies": "使用 Mathlib 的欧氏距离。与固定上游 UnitDistancePlaneGraph Set.univ 的相邻关系对应。",
+      "hypotheses": "触发条件为距离恰好等于 1。",
+      "nonvacuity": "平面上 (0,0) 与 (1,0) 的距离是 1，确有点对触发约束。",
+      "quantifiers": "对已选定的同一个着色，量化整个平面的所有有序点对 x,y。",
+      "scope_and_credit": "与 Erdős 第 508 题的单位距离约束一致。七色构造也给拼铺边界上的点分配颜色。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "色数 6 必须实际可行。结合六色下界，排除色数 6 后仅余 7。",
+      "clause": "zh_least_six",
+      "conclusion": "证成给出最小色数 6。否证结合已知界给出最小色数 7。七色可行排除无有限色数的情形。",
+      "definitions": "集合成员 k 的判据是存在一个符合单位距离约束的全域 Fin k 着色。该集合的最小元是平面色数。",
+      "dependencies": "冻结目标使用 Mathlib 的 IsLeast。双向解释使用 OpenAI 2026 年预印本定理 1.1 及其第 3 页七色构造。",
+      "hypotheses": "冻结命题为闭合 Prop。已知的 6≤χ≤7 为解释否证方向的外部事实。",
+      "nonvacuity": "七色构造使最小值存在。六色的可行性是待解的剩余情形。",
+      "quantifiers": "IsLeast 要求 6 属于可行色数集合，并对每个属于该集合的自然数 k 要求 6≤k。",
+      "scope_and_credit": "保留第 508 题普通平面色数的精确取值问题。Formal Conjectures 的 HadwigerNelsonProblem 用 ℕ∞ 的答案占位符记录原问。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9e608f6bb55063af3795562b286554dd0c8d7aa5579ff5facad076db2118cb98",
+  "repository": "lean4human/L4H-20261212-175521-BD63-EuclideanPlaneChromaticNumberIsSix",
+  "reviewer_operation": "site-review-bOtybebGFpl47PS4-_yfz1IA8zax_ZaO2u5lnUHzxXU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Erdős Problems 第 508 题的正文仅问整个欧氏平面的普通色数。Soifer 2003 年第 9 页陈述最少色数问题，第 15 页引述 Nelson 说明 1950 年提出单位距离图问题，并引述 Isbell 回忆得到上界 7。Erdős 1975 年第 107 页定义 F(n)，第 508 题取 n=2。固定上游的 HadwigerNelsonProblem 用 UnitDistancePlaneGraph Set.univ 的色数及未填的答案表达原问。OpenAI 2026 年 9 月 23 日预印本定理 1.1 及推导给出 6≤χ≤7，并在定理后明确两种取值仍待判定。故 IsLeast S 6 与 χ=6 同义，其否定在已知界下与 χ=7 同义。证明或否证都回答原来的最小值问题。历史四色提问已由 de Grey 2018 年的有限单位距离图回答。分数色数、1975 年同段 L. Moser 的可测集合问题以及另编的 704、705、706、1070 各有自己的研究对象。",
+  "source_digest": "a776c883170710e1658823279a357ab37d9fe583e46ec5f0225b1a4e544fdaff",
+  "target_id": "proposition"
+}

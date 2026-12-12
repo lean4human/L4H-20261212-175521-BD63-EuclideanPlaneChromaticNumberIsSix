@@ -24,6 +24,30 @@
           "value": "冻结命题刻画整个平面任意着色所需的最小颜色数。结合已有上下界，证明或否证此命题均可确定平面色数的精确值。"
         }
       },
+      "review": {
+        "boundary_cases": "距离等于 1 触发异色。七色构造覆盖拼铺边界以及平面其余点。k=0 无全域着色。",
+        "correspondence": {
+          "conclusion": "六是所有可行色数中的最小元。",
+          "correspondence": "可行色数集合与上游全平面单位距离图允许的有限调色板对应。IsLeast 同时要求六色可行并排除所有更小色数。已知两条界使此命题的真值确定原问的精确值。",
+          "definitions": "用 EuclideanSpace ℝ (Fin 2) 表示欧氏平面，用到 Fin k 的全函数表示使用至多 k 个颜色的着色。",
+          "hypotheses": "任意两点距离为 1 时颜色不同。颜色类可为任意集合。",
+          "reviewer": "site-review-bOtybebGFpl47PS4-_yfz1IA8zax_ZaO2u5lnUHzxXU",
+          "scope": "审核涵盖第 508 题的普通平面色数。分数色数、高维增长、大围长条件、多种禁距和有限点集独立数均有另外的定义或题号。",
+          "source_statement": "第 508 题问整个实平面上避免同色单位距离点对所需的最小色数。"
+        },
+        "dependencies": "冻结文件导入 Mathlib。OpenAI 2026 年 9 月预印本及其固定提交的 Lean 证明用于解释已有上下界。Formal Conjectures 固定版本用于核对原问范围。",
+        "domains": "候选色数为自然数。点取整个二维实欧氏空间。颜色集合有 k 个元素。量化每个点对。",
+        "evidence": {
+          "audit_sha256": "137723dca523a126d2a2abfc0ff56ab06226fb7941b28969d68dea022571975b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9e608f6bb55063af3795562b286554dd0c8d7aa5579ff5facad076db2118cb98"
+        },
+        "nonvacuity": "单位距离点对存在，且全平面七色着色给出可行色数。目标的真值由六色可行性决定。",
+        "preparer": "site-publication-558f9addb1cde1a2ee76753ab5b909edcecb6e4e",
+        "reviewer": "site-review-bOtybebGFpl47PS4-_yfz1IA8zax_ZaO2u5lnUHzxXU",
+        "source_sha256": "a776c883170710e1658823279a357ab37d9fe583e46ec5f0225b1a4e544fdaff",
+        "target_digest": "cdc72b3f4b84c4afbcd58c81045adda144010d50a5e09eddbf1594e1ea4c8764"
+      },
       "source": {
         "authors": [
           "Edward Nelson"
@@ -34,7 +58,7 @@
         "revision": "558f9addb1cde1a2ee76753ab5b909edcecb6e4e",
         "sha256": "a776c883170710e1658823279a357ab37d9fe583e46ec5f0225b1a4e544fdaff"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cdc72b3f4b84c4afbcd58c81045adda144010d50a5e09eddbf1594e1ea4c8764"
     }
   }

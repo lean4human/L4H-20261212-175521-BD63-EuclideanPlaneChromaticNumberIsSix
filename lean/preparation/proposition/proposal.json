@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A coloring with $k$ available colors is any function $c:\\mathbb{R}^2\\to\\{1,\\ldots,k\\}$",
+      "id": "en_palette",
+      "lean_fragment": "∃ color : EuclideanSpace ℝ (Fin 2) → Fin k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "such that $\\lVert x-y\\rVert_2=1$ implies $c(x)\\ne c(y)$ for all points $x,y$.",
+      "id": "en_unit_distance",
+      "lean_fragment": "∀ x y : EuclideanSpace ℝ (Fin 2), dist x y = 1 → color x ≠ color y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the least number $6$?",
+      "id": "en_least_six",
+      "lean_fragment": "IsLeast\n    {k : ℕ | ∃ color : EuclideanSpace ℝ (Fin 2) → Fin k,\n      ∀ x y : EuclideanSpace ℝ (Fin 2), dist x y = 1 → color x ≠ color y}\n    6",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "使用 $k$ 种可用颜色的着色是任意函数 $c:\\mathbb{R}^2\\to\\{1,\\ldots,k\\}$",
+      "id": "zh_palette",
+      "lean_fragment": "∃ color : EuclideanSpace ℝ (Fin 2) → Fin k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对任意两点 $x,y$，若 $\\lVert x-y\\rVert_2=1$，则 $c(x)\\ne c(y)$。",
+      "id": "zh_unit_distance",
+      "lean_fragment": "∀ x y : EuclideanSpace ℝ (Fin 2), dist x y = 1 → color x ≠ color y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "这个最小值等于 $6$ 吗？",
+      "id": "zh_least_six",
+      "lean_fragment": "IsLeast\n    {k : ℕ | ∃ color : EuclideanSpace ℝ (Fin 2) → Fin k,\n      ∀ x y : EuclideanSpace ℝ (Fin 2), dist x y = 1 → color x ≠ color y}\n    6",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-558f9addb1cde1a2ee76753ab5b909edcecb6e4e",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition states that six is the least size of a palette admitting a proper coloring of the entire plane. A proof gives the value six. A disproof, together with the established bounds, gives seven.",
+      "credit": "Edward Nelson posed the question in 1950, as documented by Alexander Soifer. John Isbell found the seven-color bound and Hugo Hadwiger published the covering formulation and bounds. Paul Erdős recorded the problem, and William and Leo Moser published the Moser spindle construction. Aubrey de Grey raised the lower bound to five in 2018. OpenAI raised it to six in 2026 and released Lean proofs of both current bounds. Thomas F. Bloom maintains the Problem 508 entry. The Formal Conjectures authors provided the upstream specification of the value question.",
+      "motivation": "The Hadwiger–Nelson problem asks how many colors suffice to separate every pair of points at distance one in the Euclidean plane. The established bounds leave two possible values.",
+      "statement": "What is the least number $\\chi(\\mathbb{R}^2)$ of colors needed to color the Euclidean plane so that points at distance $1$ always have different colors? The known bounds are $6\\leq\\chi(\\mathbb{R}^2)\\leq 7$. Is the least number $6$? A proof gives the exact value $6$. A disproof gives the exact value $7$ by the known bounds.",
+      "title": "Hadwiger–Nelson problem on the chromatic number of the Euclidean plane"
+    },
+    "zh": {
+      "contribution": "Lean 命题断言六是整个平面存在合法着色的最小可用色数。若证成，精确值为六。若否证，结合已知上下界，精确值为七。",
+      "credit": "据 Alexander Soifer 的史料，Edward Nelson 于 1950 年提出此题。John Isbell 得到七色上界，Hugo Hadwiger 发表覆盖表述与上下界，Paul Erdős 在多篇论文中记载原问。William 和 Leo Moser 发表了 Moser 纺锤图的构造。Aubrey de Grey 于 2018 年将下界提高到五。OpenAI 于 2026 年将下界提高到六，并发布当前两条界的 Lean 证明。Thomas F. Bloom 维护第 508 题条目。Formal Conjectures 作者团队提供了上游求值题的形式化规格。",
+      "motivation": "Hadwiger–Nelson 问题询问，给整个欧氏平面着色并使所有相距一单位的点异色，最少需要多少种颜色。已知上下界只留下两个可能值。",
+      "statement": "给整个欧氏平面着色，要求任意两个相距 $1$ 的点颜色不同。所需的最少颜色数 $\\chi(\\mathbb{R}^2)$ 是多少？已知 $6\\leq\\chi(\\mathbb{R}^2)\\leq 7$。这个最小值等于 $6$ 吗？若证成，最小值为 $6$。若否证，由已知上下界可知最小值为 $7$。",
+      "title": "欧氏平面色数的 Hadwiger–Nelson 问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-175521-BD63-EuclideanPlaneChromaticNumberIsSix",
+  "review_scope": {
+    "boundary_cases": "距离等于 1 触发异色。七色构造覆盖拼铺边界以及平面其余点。k=0 无全域着色。",
+    "correspondence": {
+      "conclusion": "六是所有可行色数中的最小元。",
+      "correspondence": "可行色数集合与上游全平面单位距离图允许的有限调色板对应。IsLeast 同时要求六色可行并排除所有更小色数。已知两条界使此命题的真值确定原问的精确值。",
+      "definitions": "用 EuclideanSpace ℝ (Fin 2) 表示欧氏平面，用到 Fin k 的全函数表示使用至多 k 个颜色的着色。",
+      "hypotheses": "任意两点距离为 1 时颜色不同。颜色类可为任意集合。",
+      "reviewer": "site-review-bOtybebGFpl47PS4-_yfz1IA8zax_ZaO2u5lnUHzxXU",
+      "scope": "审核涵盖第 508 题的普通平面色数。分数色数、高维增长、大围长条件、多种禁距和有限点集独立数均有另外的定义或题号。",
+      "source_statement": "第 508 题问整个实平面上避免同色单位距离点对所需的最小色数。"
+    },
+    "dependencies": "冻结文件导入 Mathlib。OpenAI 2026 年 9 月预印本及其固定提交的 Lean 证明用于解释已有上下界。Formal Conjectures 固定版本用于核对原问范围。",
+    "domains": "候选色数为自然数。点取整个二维实欧氏空间。颜色集合有 k 个元素。量化每个点对。",
+    "nonvacuity": "单位距离点对存在，且全平面七色着色给出可行色数。目标的真值由六色可行性决定。",
+    "preparer": "site-publication-558f9addb1cde1a2ee76753ab5b909edcecb6e4e",
+    "reviewer": "site-review-bOtybebGFpl47PS4-_yfz1IA8zax_ZaO2u5lnUHzxXU",
+    "source_sha256": "a776c883170710e1658823279a357ab37d9fe583e46ec5f0225b1a4e544fdaff",
+    "target_digest": "cdc72b3f4b84c4afbcd58c81045adda144010d50a5e09eddbf1594e1ea4c8764"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Edward Nelson"
+    ],
+    "locator": "Nelson’s letter of October 5, 1991, quoted by Soifer (2003), page 15. Erdős (1975), Section 6, page 107, the paragraph defining the least number of colors. Erdős Problems, Problem 508.",
+    "path": "README.md",
+    "prior_credit": "Edward Nelson posed the problem in 1950. John Isbell found the seven-color upper bound. Hugo Hadwiger published the covering formulation and bounds. Paul Erdős recorded the question in several papers. William and Leo Moser published the construction now called the Moser spindle. Aubrey D. N. J. de Grey raised the lower bound to five in 2018. OpenAI raised it to six in September 2026 and released Lean proofs of both current bounds. Thomas F. Bloom maintains the Erdős Problems entry. The Formal Conjectures Authors provided the upstream Lean specification of the value question.",
+    "revision": "558f9addb1cde1a2ee76753ab5b909edcecb6e4e",
+    "sha256": "a776c883170710e1658823279a357ab37d9fe583e46ec5f0225b1a4e544fdaff"
+  },
+  "source_digest": "a776c883170710e1658823279a357ab37d9fe583e46ec5f0225b1a4e544fdaff",
+  "sources": {
+    "README.md": {
+      "sha256": "a776c883170710e1658823279a357ab37d9fe583e46ec5f0225b1a4e544fdaff"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nIsLeast\n    {k : ℕ | ∃ color : EuclideanSpace ℝ (Fin 2) → Fin k,\n      ∀ x y : EuclideanSpace ℝ (Fin 2), dist x y = 1 → color x ≠ color y}\n    6\n)\n",
+    "state": "preparing",
+    "target_digest": "cdc72b3f4b84c4afbcd58c81045adda144010d50a5e09eddbf1594e1ea4c8764"
+  },
+  "target_id": "proposition"
+}

@@ -9,5 +9,33 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-175521-BD63-EuclideanPlaneChromaticNumberIsSix",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "What is the least number $\\chi(\\mathbb{R}^2)$ of colors needed to color the Euclidean plane so that points at distance $1$ always have different colors? The known bounds are $6\\leq\\chi(\\mathbb{R}^2)\\leq 7$. Is the least number $6$? A proof gives the exact value $6$. A disproof gives the exact value $7$ by the known bounds.",
+          "title": "Hadwiger–Nelson problem on the chromatic number of the Euclidean plane",
+          "value": "The target specifies the minimum palette size for unrestricted colorings of the entire plane. With the established bounds, either formal verdict determines the exact chromatic number."
+        },
+        "zh": {
+          "statement": "给整个欧氏平面着色，要求任意两个相距 $1$ 的点颜色不同。所需的最少颜色数 $\\chi(\\mathbb{R}^2)$ 是多少？已知 $6\\leq\\chi(\\mathbb{R}^2)\\leq 7$。这个最小值等于 $6$ 吗？若证成，最小值为 $6$。若否证，由已知上下界可知最小值为 $7$。",
+          "title": "欧氏平面色数的 Hadwiger–Nelson 问题",
+          "value": "冻结命题刻画整个平面任意着色所需的最小颜色数。结合已有上下界，证明或否证此命题均可确定平面色数的精确值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Edward Nelson"
+        ],
+        "locator": "Nelson’s letter of October 5, 1991, quoted by Soifer (2003), page 15. Erdős (1975), Section 6, page 107, the paragraph defining the least number of colors. Erdős Problems, Problem 508.",
+        "path": "README.md",
+        "prior_credit": "Edward Nelson posed the problem in 1950. John Isbell found the seven-color upper bound. Hugo Hadwiger published the covering formulation and bounds. Paul Erdős recorded the question in several papers. William and Leo Moser published the construction now called the Moser spindle. Aubrey D. N. J. de Grey raised the lower bound to five in 2018. OpenAI raised it to six in September 2026 and released Lean proofs of both current bounds. Thomas F. Bloom maintains the Erdős Problems entry. The Formal Conjectures Authors provided the upstream Lean specification of the value question.",
+        "revision": "72204107fe656feb37ba4c0332f36d11b4e9ed4b",
+        "sha256": "77694919f5f91869606010a4b2abf643db1b1bfab467f0273c73000b4fcbeabf"
+      },
+      "state": "preparing",
+      "target_digest": "cdc72b3f4b84c4afbcd58c81045adda144010d50a5e09eddbf1594e1ea4c8764"
+    }
+  }
 }

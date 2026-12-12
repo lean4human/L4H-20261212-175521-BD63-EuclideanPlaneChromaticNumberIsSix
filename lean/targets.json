@@ -31,8 +31,8 @@
         "locator": "Nelson’s letter of October 5, 1991, quoted by Soifer (2003), page 15. Erdős (1975), Section 6, page 107, the paragraph defining the least number of colors. Erdős Problems, Problem 508.",
         "path": "README.md",
         "prior_credit": "Edward Nelson posed the problem in 1950. John Isbell found the seven-color upper bound. Hugo Hadwiger published the covering formulation and bounds. Paul Erdős recorded the question in several papers. William and Leo Moser published the construction now called the Moser spindle. Aubrey D. N. J. de Grey raised the lower bound to five in 2018. OpenAI raised it to six in September 2026 and released Lean proofs of both current bounds. Thomas F. Bloom maintains the Erdős Problems entry. The Formal Conjectures Authors provided the upstream Lean specification of the value question.",
-        "revision": "72204107fe656feb37ba4c0332f36d11b4e9ed4b",
-        "sha256": "77694919f5f91869606010a4b2abf643db1b1bfab467f0273c73000b4fcbeabf"
+        "revision": "558f9addb1cde1a2ee76753ab5b909edcecb6e4e",
+        "sha256": "a776c883170710e1658823279a357ab37d9fe583e46ec5f0225b1a4e544fdaff"
       },
       "state": "preparing",
       "target_digest": "cdc72b3f4b84c4afbcd58c81045adda144010d50a5e09eddbf1594e1ea4c8764"
